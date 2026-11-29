@@ -33,10 +33,9 @@ const getRecentFurniture = async (req, res) => {
   }
 }
 
-// Get exchange statistics
 const getExchangeStats = async (req, res) => {
   try {
-    const totalExchanges = await ExchangeRequest.countDocuments()
+    const totalExchanges = await ExchangeRequest.countDocuments();
 
     const pendingExchanges = await ExchangeRequest.countDocuments({
       status: "pending"
@@ -50,10 +49,6 @@ const getExchangeStats = async (req, res) => {
       status: "rejected"
     })
 
-    const cancelledExchanges = await ExchangeRequest.countDocuments({
-      status: "cancelled"
-    })
-
     const completedExchanges = await ExchangeRequest.countDocuments({
       status: "completed"
     })
@@ -63,10 +58,9 @@ const getExchangeStats = async (req, res) => {
       pendingExchanges,
       acceptedExchanges,
       rejectedExchanges,
-      cancelledExchanges,
       completedExchanges
     })
-    
+
   } catch (error) {
     res.status(500).json({ message: error.message });
   }
@@ -76,4 +70,4 @@ module.exports = {
   getDashboardStats,
   getRecentFurniture,
   getExchangeStats
-};
+}
