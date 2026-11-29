@@ -7,6 +7,8 @@ const verifyToken = require("../middleware/verifyToken")
 // Get all reviews
 router.get("/", reviewsController.getAllReviews)
 
+router.get("/users", verifyToken, reviewsController.getUsersForReview)
+
 // Get reviews for a specific user
 router.get("/:userId", reviewsController.getUserReviews)
 

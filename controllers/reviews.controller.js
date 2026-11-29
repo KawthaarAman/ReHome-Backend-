@@ -1,4 +1,5 @@
 const Review = require("../models/Review");
+const User = require("../models/User");
 
 // Get all reviews
 const getAllReviews = async (req, res) => {
@@ -9,6 +10,19 @@ const getAllReviews = async (req, res) => {
       .sort({ createdAt: -1 })
 
     res.status(200).json(reviews)
+  } catch (error) {
+    res.status(500).json({ message: error.message })
+  }
+}
+
+// Get users for the review dropdown
+const getUsersForReview = async (req, res) => {
+  try {
+    const users = await User.find({
+      _id: { $ne: req.user._id }
+    }).select("_id username")
+
+    res.status(200).json(users)
   } catch (error) {
     res.status(500).json({ message: error.message })
   }
@@ -106,6 +120,7 @@ const deleteReview = async (req, res) => {
 
 module.exports = {
   getAllReviews,
+  getUsersForReview,
   getUserReviews,
   createReview,
   updateReview,
