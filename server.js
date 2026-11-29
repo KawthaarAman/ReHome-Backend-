@@ -10,6 +10,11 @@ const connectToDB = require('./config/db.js')
 // Routes Import
 const authRoutes = require('./routes/auth.routes')
 const furnitureRoutes = require('./routes/furniture.routes')
+const favoritesRoutes = require ('./routes/favorites.routes.js')
+const reviewsRoutes = require ('./routes/reviews.routes.js')
+const dashboardRoutes = require('./routes/dashboard.routes.js')
+const exchangeRoutes = require('./routes/exchange.routes.js')
+
 
 // Middleware
 app.use(
@@ -29,6 +34,10 @@ app.use('/furniture', furnitureRoutes)
 
 
 
+app.use ('/api/favorites', favoritesRoutes)
+app.use ('/api/reviews', reviewsRoutes)
+app.use('/api/dashboard', dashboardRoutes)
+app.use('/api/exchanges', exchangeRoutes)
 
 // connect to database and listen on Port 3000
 async function startServer() {
