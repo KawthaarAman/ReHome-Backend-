@@ -20,6 +20,11 @@ const userSchema = new mongoose.Schema(
       default: ""
     },
 
+    phone: {
+      type: String,
+      trim: true
+    },
+
     hashedPassword: {
       type: String,
       required: true
