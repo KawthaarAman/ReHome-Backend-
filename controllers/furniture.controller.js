@@ -3,7 +3,7 @@ const Furniture = require("../models/furniture");
 //  controller function to get all furniture items
 const getAllFurniture = async (req, res) => {
   try {
-    const furniture = await Furniture.find();
+    const furniture = await Furniture.find().populate("owner");
     res.status(200).json(furniture);
   } catch (error) {
     res.status(500).json({ message: error.message });
@@ -12,7 +12,7 @@ const getAllFurniture = async (req, res) => {
 //  controller function to get a single furniture item by ID
 const getFurnitureById = async (req, res) => {
   try {
-    const furniture = await Furniture.findById(req.params.id);
+    const furniture = await Furniture.findById(req.params.id).populate("owner");
     if (!furniture) {
       return res.status(404).json({ message: "Furniture not found" });
     }
@@ -35,7 +35,7 @@ const createFurniture = async (req, res) => {
 //  controller function to update a furniture item by ID
 const updateFurniture = async (req, res) => {
   try {
-    const furniture = await Furniture.findByIdAndUpdate(req.params.id, req.body, { new: true });
+    const furniture = await Furniture.findByIdAndUpdate(req.params.id, req.body, { new: true }).populate("owner");
     if (!furniture) {
       return res.status(404).json({ message: "Furniture not found" });
     }
@@ -61,7 +61,7 @@ const deleteFurniture = async (req, res) => {
 // get furniture by category
 const getFurnitureByCategory = async (req, res) => {
   try {
-    const furniture = await Furniture.find({ category: req.params.category });
+    const furniture = await Furniture.find({ category: req.params.category }).populate("owner");
     if (!furniture || furniture.length === 0) {
       return res.status(404).json({ message: "No furniture found in this category" });
     }
@@ -80,7 +80,7 @@ const searchFurnitureByKeyword = async (req, res) => {
         { title: { $regex: keyword, $options: "i" } },
         { description: { $regex: keyword, $options: "i" } }
       ]
-    });
+    }).populate("owner");
     if (!furniture || furniture.length === 0) {
       return res.status(404).json({ message: "No furniture found matching the keyword" });
     }
