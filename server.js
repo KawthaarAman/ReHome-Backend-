@@ -32,7 +32,6 @@ app.use ('/api/favorites', favoritesRoutes)
 app.use ('/api/reviews', reviewsRoutes)
 app.use('/api/dashboard', dashboardRoutes)
 app.use('/api/exchanges', exchangeRoutes)
-app.use('/api/exchanges', exchangeRoutes)
 
 // connect to database and listen on Port 3000
 async function startServer() {
