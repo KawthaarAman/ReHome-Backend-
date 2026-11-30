@@ -5,7 +5,7 @@ const jwt = require("jsonwebtoken");
 // Sign Up
 async function signUp(req, res) {
   try {
-    const { username, password, name, profileImage } = req.body;
+    const { username, password, name, profileImage, phone } = req.body;
 
     // Validation
     if (!username || !password) {
@@ -24,6 +24,7 @@ async function signUp(req, res) {
       username,
       name,
       profileImage,
+      phone,
       hashedPassword: await bcrypt.hash(password, 12),
     });
 
@@ -33,6 +34,7 @@ async function signUp(req, res) {
       username: user.username,
       name: user.name,
       profileImage: user.profileImage,
+      phone: user.phone,
       _id,
       createdAt,
       updatedAt,

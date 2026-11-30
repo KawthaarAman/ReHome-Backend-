@@ -88,6 +88,7 @@ async function getExchangeById(req,res) {
             return res.status(403).json({message: "You are not authorized to view this request"})
         }
 
+        console.log(exchange.receiver)
         const result = exchange.toObject()
 
         if(exchange.status !== "accepted" || userId !== senderId){
