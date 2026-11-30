@@ -29,7 +29,7 @@ app.use(morgan('dev'))
 
 // Routes
 app.use('/auth',authRoutes)
-app.use('/furniture', furnitureRoutes)
+app.use('/api/furniture', furnitureRoutes)
 
 
 

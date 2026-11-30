@@ -23,24 +23,31 @@ const getFurnitureById = async (req, res) => {
 };
 //  controller function to create a new furniture item
 const createFurniture = async (req, res) => {
-    try {
-        const furniture = new Furniture({
-            ...req.body,
-            owner: req.user._id
-        });
+  try {
+    console.log("Logged-in user:", req.user);
+    console.log("Furniture data:", req.body);
 
-        await furniture.save();
+    const furniture = new Furniture({
+      ...req.body,
+      owner: req.user._id
+    });
 
-        const populatedFurniture = await furniture.populate(
-            "owner",
-            "username name"
-        );
+    await furniture.save();
 
-        res.status(201).json(populatedFurniture);
+    const populatedFurniture = await furniture.populate(
+      "owner",
+      "username name"
+    );
 
-    } catch (error) {
-        res.status(500).json({ message: error.message });
-    }
+    res.status(201).json(populatedFurniture);
+
+  } catch (error) {
+    console.error("CREATE FURNITURE ERROR:", error);
+
+    res.status(500).json({
+      message: error.message
+    });
+  }
 };
 //  controller function to update a furniture item by ID
 const updateFurniture = async (req, res) => {
