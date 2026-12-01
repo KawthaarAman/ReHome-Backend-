@@ -53,7 +53,7 @@ async function getAllExchanges(req,res) {
         const exchanges = await ExchangeRequest.find({
             $or: [{sender: userId}, {receiver: userId}]
         }).populate("sender", "username name profileImage")
-        .populate("receiver", "username name profileImage")
+        .populate("receiver", "username name profileImage phone")
         .populate("requestedFurniture", "title imageUrl status")
         .populate("offeredFurniture", "title imageUrl status")
         .sort({createdAt: -1})
