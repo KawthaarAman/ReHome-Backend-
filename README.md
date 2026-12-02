@@ -8,8 +8,8 @@ Every user can post a piece of furniture and request an exchange for someone els
 
 ## Related Links
 
-- **Backend API:** Deployed Backend URL
-- **Frontend Application:** Deployed Frontend URL
+- **Backend API:**[deploy backend URL] (https://rehome-backend-c8ub.onrender.com)
+- **Frontend Application:** [deployed frontend URL] (https://rehome-frontend.netlify.app/)
 - **Frontend Repository:** [Frontend Github Repository URL](https://github.com/KawthaarAman/ReHome-Frontend-)
 
 ## Technologies Used
